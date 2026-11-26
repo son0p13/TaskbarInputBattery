@@ -1,0 +1,108 @@
+<Window x:Class="TaskbarInputBattery.Views.DetailFlyoutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Input Battery Flyout"
+        Width="330"
+        SizeToContent="Height"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        Topmost="True"
+        ResizeMode="NoResize"
+        Deactivated="Window_Deactivated">
+
+    <Border Margin="8"
+            CornerRadius="8"
+            Background="#F2202020"
+            BorderBrush="#35FFFFFF"
+            BorderThickness="1"
+            Padding="14">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="14" ShadowDepth="4" Direction="270" Opacity="0.45" Color="#000000"/>
+        </Border.Effect>
+
+        <StackPanel>
+            <!-- Header -->
+            <DockPanel Margin="0,0,0,10">
+                <TextBlock Text="Keyboard &amp; Mouse Battery"
+                           Foreground="#FFFFFF"
+                           FontFamily="Segoe UI Variable Text, Segoe UI"
+                           FontSize="13"
+                           FontWeight="SemiBold"
+                           VerticalAlignment="Center"/>
+                <Button x:Name="BtnRefresh"
+                        Content="Refresh"
+                        HorizontalAlignment="Right"
+                        Click="BtnRefresh_Click"
+                        Cursor="Hand"
+                        Padding="8,3"
+                        FontSize="11"
+                        Foreground="#E0E0E0"
+                        Background="#2D2D2D"
+                        BorderBrush="#44FFFFFF"
+                        BorderThickness="1"/>
+            </DockPanel>
+
+            <!-- Detected Devices List -->
+            <StackPanel x:Name="DevicesPanel" Margin="0,0,0,10"/>
+
+            <Separator Background="#28FFFFFF" Margin="0,2,0,10"/>
+
+            <!-- Taskbar Position Fine-Tune -->
+            <DockPanel Margin="0,0,0,8">
+                <TextBlock Text="Position next to '^' arrow"
+                           Foreground="#C8C8C8"
+                           FontSize="11.5"
+                           VerticalAlignment="Center"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="◀" Width="26" Height="22" Margin="0,0,4,0"
+                            Click="BtnNudgeLeft_Click" Cursor="Hand"
+                            Foreground="#FFFFFF" Background="#2D2D2D" BorderBrush="#40FFFFFF"/>
+                    <Button x:Name="BtnResetOffset" Content="0px" MinWidth="42" Height="22" Margin="0,0,4,0"
+                            Click="BtnResetOffset_Click" Cursor="Hand" FontSize="11"
+                            Foreground="#D0D0D0" Background="#252525" BorderBrush="#40FFFFFF"/>
+                    <Button Content="▶" Width="26" Height="22"
+                            Click="BtnNudgeRight_Click" Cursor="Hand"
+                            Foreground="#FFFFFF" Background="#2D2D2D" BorderBrush="#40FFFFFF"/>
+                </StackPanel>
+            </DockPanel>
+
+            <!-- Toggles -->
+            <CheckBox x:Name="ChkHideWired"
+                      Content="Hide USB wired-only devices on taskbar"
+                      Foreground="#D0D0D0"
+                      FontSize="11.5"
+                      Margin="0,0,0,6"
+                      Checked="ChkHideWired_Changed"
+                      Unchecked="ChkHideWired_Changed"/>
+
+            <CheckBox x:Name="ChkStartup"
+                      Content="Launch automatically at Windows sign-in"
+                      Foreground="#D0D0D0"
+                      FontSize="11.5"
+                      Margin="0,0,0,10"
+                      Checked="ChkStartup_Changed"
+                      Unchecked="ChkStartup_Changed"/>
+
+            <!-- Footer -->
+            <DockPanel>
+                <TextBlock x:Name="TxtUpdated"
+                           Text="Updated --:--:--"
+                           Foreground="#8A8A8A"
+                           FontSize="10.5"
+                           VerticalAlignment="Center"/>
+                <Button Content="Quit"
+                        HorizontalAlignment="Right"
+                        Click="BtnQuit_Click"
+                        Cursor="Hand"
+                        Padding="10,3"
+                        FontSize="11"
+                        Foreground="#FF8080"
+                        Background="#2A1E1E"
+                        BorderBrush="#55FF6060"
+                        BorderThickness="1"/>
+            </DockPanel>
+        </StackPanel>
+    </Border>
+</Window>
